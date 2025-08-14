@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breath_Smart Regional Hospital - Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        /* Sidebar styles */
+        .sidebar {
+            width: 250px;
+            background-color: #000;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            padding-top: 20px;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            color: #4CAF50;
+        }
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .menu li {
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .menu li:hover {
+            background-color: #333;
+        }
+        .menu li span {
+            margin-left: 10px;
+        }
+        /* Main content styles */
+        .main {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        /* Header styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header .title {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .header .top-links {
+            display: flex;
+            gap: 10px;
+        }
+        /* Info boxes styles */
+        .info-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        .info-box {
+            flex: 1 1 150px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            min-width: 150px;
+            text-align: center;
+        }
+        /* Cards styles */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 6px;
+            padding: 20px;
+            flex: 1 1 calc(33% - 40px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            min-width: 200px;
+        }
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1em;
+        }
+        /* User list styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        /* Buttons styles */
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        /* Responsive adjustments */
+        @media(max-width: 1024px){
+            .cards {
+                flex-direction: column;
+            }
+            .card {
+                flex: 1 1 100%;
+            }
+            .main {
+                margin-left: 0;
+            }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Breath_Smart Regional Hospital</h2>
+        <ul class="menu">
+            <li><span>&#8962;</span>Admin Dashboard</li>
+            <li style="color: white;">
+  <span style="color: white;">&#128104;</span>
+  <a href="Department.html" class="menu-link active" style="color: white; text-decoration: none;">Department</a>
+</li>
+            <li><span>&#128100;</span><a href="Doctor.html" class="menu-link active" style="color: white; text-decoration: none;">Doctor</a></li>
+            <li><span>&#128100;</span><a href="LoginPatient.html" class="menu-link active" style="color: white; text-decoration: none;">Patient</a></li>
+            <li><span>&#128100;</span><a href="Nurse.html" class="menu-link active" style="color: white; text-decoration: none;">Nurse</a></li>
+            <li><span>&#128100;</span><a href="Pharmacist.html" class="menu-link active" style="color: white; text-decoration: none;">Pharmacist</a></li>
+            <li><span>&#128100;</span><a href="Laboratory.html" class="menu-link active" style="color: white; text-decoration: none;">Laboratory</a></li>
+            <li><span>&#128100;</span><a href="AccountantLogin.html" class="menu-link active" style="color: white; text-decoration: none;">Accountant</a></li>
+            <li><span>&#128100;</span><a href="Monitor_Hospital.html" class="menu-link active" style="color: white; text-decoration: none;">Monitor hospital</a></li>
+            <li><span>&#128100;</span><a href="Setting.html" class="menu-link active" style="color: white; text-decoration: none;">Setting</a></li>
+            <li><span>&#128100;</span><a href="Profile.html" class="menu-link active" style="color: white; text-decoration: none;">Profile</a></li>
+        </ul>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+        <!-- Header -->
+        <div class="header">
+            <div class="title">Admin Dashboard</div>
+            <div class="top-links">
+                <button class="btn">Admin panel</button>
+                <select>
+                    <option>Choose your Language</option>
+                    <option>English</option>
+                    <option>Edo</option>
+                    <option>Yoruba</option>
+                    <option>Igbo</option>
+                    <option>Hausa</option>
+                </select>
+                <button class="btn"><a href="Account.html" class="menu-link active" style="color: white; text-decoration: none;">Account</a></button>
+            </div>
+        </div>
+
+        <!-- Info boxes -->
+        <div class="info-boxes">
+            <div class="info-box">
+                <div>Total Doctors</div>
+                <div style="font-size: 2em;">4</div>
+            </div>
+            <div class="info-box">
+                <div>Total Patients</div>
+                <div style="font-size: 2em;">15</div>
+            </div>
+            <div class="info-box">
+                <div>Total Nurses</div>
+                <div style="font-size: 2em;">13</div>
+            </div>
+            <div class="info-box">
+                <div>Due invoices</div>
+                <div style="font-size: 2em;">17</div>
+            </div>
+            <div class="info-box">
+                <div>Total Payment</div>
+                <div style="font-size: 2em;">27</div>
+            </div>
+        </div>
+
+        <!-- Dashboard options -->
+        <div class="cards">
+            <div class="card"><h3><a href="Doctor.html" class="menu-link active" style="color: black; text-decoration: none;">Doctor</a></h3></div>
+            <div class="card"><h3><a href="Patient.html" class="menu-link active" style="color: black; text-decoration: none;">Patient</a></h3></div>
+            <div class="card"><h3><a href="Blood Bank.html" class="menu-link active" style="color: black; text-decoration: none;">Blood Bank</a></h3></div>
+            <div class="card"><h3><a href="Blood Donation.html" class="menu-link active" style="color: black; text-decoration: none;">Blood Donation</a></h3></div>
+            <div class="card"><h3><a href="Medicine.html" class="menu-link active" style="color: black; text-decoration: none;">Medicine</a></h3></div>
+            <div class="card"><h3><a href="Death Report.html" class="menu-link active" style="color: black; text-decoration: none;">Death Report</a></h3></div>
+            <div class="card"><h3><a href="Blood Assessment.html" class="menu-link active" style="color: black; text-decoration: none;">Blood Assessment</a></h3></div>
+            <div class="card"><h3><a href="Notebook.html" class="menu-link active" style="color: black; text-decoration: none;">Notebook</a></h3></div>
+            <div class="card"><h3><a href="Setting.html" class="menu-link active" style="color: black; text-decoration: none;">Setting</a></h3></div>
+            <div class="card"><h3><a href="Language.html" class="menu-link active" style="color: black; text-decoration: none;">Language</a></h3></div>
+            <div class="card"><h3><a href="Backup.html" class="menu-link active" style="color: black; text-decoration: none;">Backup</a></h3></div>
+        </div>
+
+        <!-- User list table -->
+        <h3>Choose User</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Breath Smart</td>
+                    <td><button class="btn">Admin </button></td>
+                </tr>
+                <tr>
+                    <td>Nurse Princess Timothy</td>
+                    <td><button class="btn">Start Chat</button></td>
+                </tr>
+                <tr>
+                    <td>Breath Mirabel</td>
+                    <td><button class="btn">Start Chat</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

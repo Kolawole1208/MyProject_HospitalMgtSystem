@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hospital Management System</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        background-color: #f4f4f4;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background-color: #000;
+        height: 100vh;
+        padding-top: 20px;
+        position: fixed;
+        overflow-y: auto;
+    }
+
+    .sidebar h2 {
+        color: #4CAF50;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.2em;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .sidebar ul li {
+        padding: 14px 20px;
+        cursor: pointer;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        transition: background 0.3s;
+    }
+
+    .sidebar ul li:hover {
+        background-color: #333;
+    }
+
+    /* Main content */
+    .main {
+        margin-left: 250px;
+        padding: 20px;
+        flex: 1;
+    }
+
+    /* Header */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 10px 20px;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .header .title {
+        font-size: 1.2em;
+        font-weight: bold;
+    }
+
+    .header .top-links {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    /* Buttons & Select */
+    .btn {
+        background-color: #4CAF50;
+        border: none;
+        padding: 8px 14px;
+        color: #fff;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9em;
+    }
+    .btn:hover {
+        background-color: #45a049;
+    }
+
+    select {
+        padding: 6px 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 0.9em;
+    }
+
+    /* Section */
+    .section {
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    /* Table styles */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    /* Pagination style */
+    .pagination {
+        margin-top: 10px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .pagination span {
+        margin: 0 10px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    /* Action buttons in table */
+    .action-btn {
+        padding: 6px 12px;
+        margin-right: 5px;
+        background-color: #2196F3;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 0.9em;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .action-btn:hover {
+        background-color: #0b7dda;
+    }
+
+    /* Modal styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+        background-color: #fefefe;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 50%;
+        border-radius: 5px;
+    }
+
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .close:hover {
+        color: black;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    .form-group textarea {
+        height: 80px;
+        resize: vertical;
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+
+    .modal-footer button {
+        margin-left: 10px;
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+<div class="sidebar">
+    <h2 style="color: white;">Breath_Smart Regional Hospital</h2>
+    <ul style="list-style: none; padding: 0; margin: 0;">
+        <li>
+            <span style="color: white;">&#128104;</span>
+            <a href="Admin_Dashboard.html" class="menu-link active" style="color: white; text-decoration: none;">Admin Dashboard</a>
+        </li>
+        <li><a href="Doctor.html" class="menu-link active" style="color: white; text-decoration: none;">&#128100; Doctor</a></li>
+        <li><a href="Patient.html" class="menu-link active" style="color: white; text-decoration: none;">&#128106; Patient</a></li>
+        <li><a href="Nurse.html" class="menu-link active" style="color: white; text-decoration: none;">&#128105; Nurse</a></li>
+        <li><a href="Pharmacist.html" class="menu-link active" style="color: white; text-decoration: none;">&#128137; Pharmacist</a></li>
+        <li><a href="Laboratory.html" class="menu-link active" style="color: white; text-decoration: none;">&#128300; Laboratory</a></li>
+        <li><a href="Account.html" class="menu-link active" style="color: white; text-decoration: none;">&#128181; Accountant</a></li>
+        <li><a href="Monitor_Hospital.html" class="menu-link active" style="color: white; text-decoration: none;">&#128138; Monitor Hospital</a></li>
+        <li><a href="Setting.html" class="menu-link active" style="color: white; text-decoration: none;">&#9881; Setting</a></li>
+        <li><a href="Profile.html" class="menu-link active" style="color: white; text-decoration: none;">&#128100; Profile</a></li>
+    </ul>
+</div>
+
+
+    <!-- Main Content -->
+   <div class="main">
+        <!-- Header -->
+        <div class="header">
+            <div class="title">Department</div>
+            <div class="top-links">
+                <button class="btn"><a href="Admin_Dashboard.html" class="menu-link active" style="color: white; text-decoration: none;">Admin panel</a></button>
+                <select>
+                    <option>Choose your Language</option>
+                    <option>English</option>
+                    <option>Edo</option>
+                    <option>Yoruba</option>
+                    <option>Igbo</option>
+                    <option>Hausa</option>
+                </select>
+                <button class="btn">Account</button>
+            </div>
+        </div>
+
+        <!-- Department Management -->
+        <div class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Departments</h3>
+                <button class="btn" id="addDepartmentBtn">+ Add Department</button>
+            </div>
+            <!-- Department Table -->
+            <div style="margin-top: 10px;">
+                <table id="departmentTable">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Department Name</th>
+                            <th>Department Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2</td>
+                            <td>sales</td>
+                            <td>this is department description</td>
+                            <td>
+                                <button class="action-btn">Edit</button>
+                                <button class="action-btn" style="background-color: #f44336;">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>autology</td>
+                            <td>this is autology department description</td>
+                            <td>
+                                <button class="action-btn">Edit</button>
+                                <button class="action-btn" style="background-color: #f44336;">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>dental</td>
+                            <td>this is autology department description</td>
+                            <td>
+                                <button class="action-btn">Edit</button>
+                                <button class="action-btn" style="background-color: #f44336;">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Children Ward</td>
+                            <td>your description</td>
+                            <td>
+                                <button class="action-btn">Edit</button>
+                                <button class="action-btn" style="background-color: #f44336;">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Emergency</td>
+                            <td>your description</td>
+                            <td>
+                                <button class="action-btn">Edit</button>
+                                <button class="action-btn" style="background-color: #f44336;">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Pagination -->
+                <div class="pagination">
+                    <span>&laquo; Previous</span>
+                    <span>Page 1</span>
+                    <span>Next &raquo;</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Department Modal -->
+    <div id="addDepartmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Department</h2>
+            <form id="departmentForm">
+                <div class="form-group">
+                    <label for="deptName">Department Name:</label>
+                    <input type="text" id="deptName" required>
+                </div>
+                <div class="form-group">
+                    <label for="deptDesc">Department Description:</label>
+                    <textarea id="deptDesc" required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" style="background-color: #f44336;" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const addDepartmentBtn = document.getElementById('addDepartmentBtn');
+        const modal = document.getElementById('addDepartmentModal');
+        const closeBtn = document.querySelector('.close');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const departmentForm = document.getElementById('departmentForm');
+        const departmentTable = document.getElementById('departmentTable').getElementsByTagName('tbody')[0];
+        
+        // Counter for new department IDs (starting after the last ID in the table)
+        let nextId = 7; // Since the last ID in the table is 6
+
+        // Show modal when Add Department button is clicked
+        addDepartmentBtn.addEventListener('click', function() {
+            modal.style.display = 'block';
+        });
+
+        // Close modal when X is clicked
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+            departmentForm.reset();
+        });
+
+        // Close modal when Cancel button is clicked
+        cancelBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+            departmentForm.reset();
+        });
+
+        // Close modal when clicking outside the modal
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                departmentForm.reset();
+            }
+        });
+
+        // Handle form submission
+        departmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const deptName = document.getElementById('deptName').value;
+            const deptDesc = document.getElementById('deptDesc').value;
+            
+            // Create new table row
+            const newRow = departmentTable.insertRow();
+            
+            // Add cells to the row
+            const cellId = newRow.insertCell(0);
+            const cellName = newRow.insertCell(1);
+            const cellDesc = newRow.insertCell(2);
+            const cellActions = newRow.insertCell(3);
+            
+            // Set cell values
+            cellId.textContent = nextId++;
+            cellName.textContent = deptName;
+            cellDesc.textContent = deptDesc;
+            
+            // Add action buttons
+            cellActions.innerHTML = `
+                <button class="action-btn">Edit</button>
+                <button class="action-btn" style="background-color: #f44336;">Delete</button>
+            `;
+            
+            // Add event listener to the new delete button
+            cellActions.querySelector('.action-btn[style*="background-color: #f44336;"]').addEventListener('click', function() {
+                departmentTable.deleteRow(newRow.rowIndex - 1);
+            });
+            
+            // Close modal and reset form
+            modal.style.display = 'none';
+            departmentForm.reset();
+        });
+
+        // Add event listeners to existing delete buttons
+        document.querySelectorAll('.action-btn[style*="background-color: #f44336;"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const row = this.closest('tr');
+                row.parentNode.removeChild(row);
+            });
+        });
+    </script>
+</body>
+</html>

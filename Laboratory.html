@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laboratory Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+    }
+    .header {
+      background-color: #6c63ff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .nav {
+      display: flex;
+      background-color: #343a40;
+    }
+    .nav button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      background: none;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    .nav button:hover, .nav button.active {
+      background-color: #495057;
+    }
+    .home-btn {
+      background-color: #6c757d;
+      padding: 10px 16px;
+      color: white;
+      text-decoration: none;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      border-radius: 5px;
+    }
+    .tab-content {
+      display: none;
+      padding: 20px;
+      background: white;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #dee2e6;
+      text-align: center;
+    }
+    th {
+      background-color: #e9ecef;
+    }
+    input[type="text"], select {
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+    .btn {
+      padding: 10px 16px;
+      margin-top: 10px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .btn:hover {
+      background-color: #218838;
+    }
+    .card-container {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 10px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background-color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 20px;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .chart-placeholder {
+      height: 200px;
+      background-color: #e9ecef;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-style: italic;
+    }
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .print-btn {
+      background-color: #007bff;
+    }
+    .print-btn:hover {
+      background-color: #0069d9;
+    }
+  </style>
+</head>
+<body>
+
+<a href="Admin_Dashboard.html" class="home-btn">🏠 Home</a>
+
+<div class="header">
+  <h1>Laboratory</h1>
+</div>
+
+<div class="nav">
+  <button class="tab-link active" onclick="switchTab(event, 'results')">🧪 View Test Results</button>
+  <button class="tab-link" onclick="switchTab(event, 'addTest')">➕ Add New Test</button>
+  <button class="tab-link" onclick="switchTab(event, 'report')">📊 Inventory Charts</button>
+</div>
+
+<div class="tab-content active" id="results">
+  <h2>Lab Test Results</h2>
+  <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search by Patient Name or Test..." />
+
+  <table id="labTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient Name</th>
+        <th>Test</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Ada Eze</td>
+        <td>Blood Test</td>
+        <td>Completed</td>
+        <td>2025-08-08</td>
+        <td class="action-btns">
+          <button class="btn print-btn" onclick="window.print()">🖨️ Print</button>
+        </td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>John Yusuf</td>
+        <td>Urine Test</td>
+        <td>Pending</td>
+        <td>2025-08-06</td>
+        <td class="action-btns">
+          <button class="btn print-btn" onclick="window.print()">🖨️ Print</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tab-content" id="addTest">
+  <h2>Add New Lab Test</h2>
+  <form id="addTestForm">
+    <label>Patient Name:</label>
+    <input type="text" id="patientName" required />
+    <label>Test Type:</label>
+    <input type="text" id="testType" required />
+    <label>Status:</label>
+    <select id="status" required>
+      <option>Pending</option>
+      <option>Completed</option>
+      <option>Processing</option>
+    </select>
+    <button type="submit" class="btn">➕ Add Test</button>
+  </form>
+</div>
+
+<div class="tab-content" id="report">
+  <h2>📊 Lab Inventory Overview</h2>
+  <div class="card-container">
+    <div class="card">
+      <h3>Total Tests</h3>
+      <p><strong>35</strong></p>
+    </div>
+    <div class="card">
+      <h3>Pending Results</h3>
+      <p><strong>8</strong></p>
+    </div>
+    <div class="card">
+      <h3>Completed Results</h3>
+      <p><strong>27</strong></p>
+    </div>
+  </div>
+  <div class="chart-placeholder">
+    📊 Chart will be displayed here (e.g., Test Types per Week)
+  </div>
+</div>
+
+<script>
+  function switchTab(evt, tabId) {
+    document.querySelectorAll(".tab-content").forEach(tab => tab.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+
+    document.querySelectorAll(".tab-link").forEach(btn => btn.classList.remove("active"));
+    evt.target.classList.add("active");
+  }
+
+  function searchTable() {
+    const filter = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("#labTable tbody tr");
+
+    rows.forEach(row => {
+      const cells = row.getElementsByTagName("td");
+      const match = cells[1].textContent.toLowerCase().includes(filter) ||
+                    cells[2].textContent.toLowerCase().includes(filter);
+      row.style.display = match ? "" : "none";
+    });
+  }
+
+  document.getElementById("addTestForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("patientName").value;
+    const test = document.getElementById("testType").value;
+    const status = document.getElementById("status").value;
+    const date = new Date().toISOString().split('T')[0];
+    const table = document.getElementById("labTable").getElementsByTagName("tbody")[0];
+    const newId = table.rows.length + 1;
+
+    const newRow = table.insertRow();
+    newRow.innerHTML = `
+      <td>${newId}</td>
+      <td>${name}</td>
+      <td>${test}</td>
+      <td>${status}</td>
+      <td>${date}</td>
+      <td class="action-btns">
+        <button class="btn print-btn" onclick="window.print()">🖨️ Print</button>
+      </td>
+    `;
+
+    // Reset form and switch to results tab
+    document.getElementById("addTestForm").reset();
+    switchTab(event, 'results');
+  });
+</script>
+
+</body>
+</html>

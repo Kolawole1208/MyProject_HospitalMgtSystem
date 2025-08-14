@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accountant Login</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+    }
+    .login-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+        width: 300px;
+    }
+    h2 {
+        text-align: center;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background: darkgreen;
+    }
+    .error {
+        color: red;
+        display: none;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Accountant Login</h2>
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <div id="errorMsg" class="error">Invalid Username or Password</div>
+        <button type="submit" class="btn"><a href="Accountant.html" class="menu-link active" style="color: white; text-decoration: none;">Login</a></button>
+    </form>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let errorMsg = document.getElementById("errorMsg");
+
+    if (username === "Admin" && password === "Admin@123") {
+        sessionStorage.setItem("loggedIn", "true");
+        window.location.href = "Accountant.html"; // Redirect after login
+    } else {
+        errorMsg.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>

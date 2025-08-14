@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Management</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: green;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+    .container {
+        width: 90%;
+        margin: auto;
+        margin-top: 20px;
+    }
+    button {
+        padding: 10px 15px;
+        background-color: green;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    button:hover {
+        background-color: darkgreen;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+    table, th, td {
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+    th, td {
+        padding: 10px;
+    }
+    th {
+        background-color: green;
+        color: white;
+    }
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0; top: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        padding-top: 60px;
+    }
+    .modal-content {
+        background-color: white;
+        margin: auto;
+        padding: 20px;
+        border-radius: 8px;
+        width: 40%;
+        box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+        animation: fadeIn 0.3s;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+    .close {
+        float: right;
+        font-size: 22px;
+        font-weight: bold;
+        cursor: pointer;
+        color: red;
+    }
+    .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    .action-btn {
+        background-color: blue;
+        color: white;
+        padding: 5px 10px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .delete-btn {
+        background-color: red;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Patient Management</h1>
+</header>
+
+<div class="container">
+    <button onclick="openModal()">+ Add Patient</button>
+    <table id="patientTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Disease</th>
+                <th>Discharge</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- Modal Form -->
+<div id="patientModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">Add Patient</h2>
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" id="name">
+        </div>
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" id="age">
+        </div>
+        <div class="form-group">
+            <label>Disease:</label>
+            <input type="text" id="disease">
+        </div>
+        <div class="form-group">
+            <label>Discharge Date:</label>
+            <input type="date" id="discharge">
+        </div>
+        <button onclick="savePatient()">Save</button>
+    </div>
+</div>
+
+<script>
+let patients = JSON.parse(localStorage.getItem("patients")) || [];
+let editIndex = -1;
+
+function openModal(editIdx = -1) {
+    editIndex = editIdx;
+    document.getElementById("patientModal").style.display = "block";
+    if (editIdx >= 0) {
+        document.getElementById("modalTitle").innerText = "Edit Patient";
+        let p = patients[editIdx];
+        document.getElementById("name").value = p.name;
+        document.getElementById("age").value = p.age;
+        document.getElementById("disease").value = p.disease;
+        document.getElementById("discharge").value = p.discharge;
+    } else {
+        document.getElementById("modalTitle").innerText = "Add Patient";
+        document.getElementById("name").value = "";
+        document.getElementById("age").value = "";
+        document.getElementById("disease").value = "";
+        document.getElementById("discharge").value = "";
+    }
+}
+
+function closeModal() {
+    document.getElementById("patientModal").style.display = "none";
+}
+
+function savePatient() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let disease = document.getElementById("disease").value;
+    let discharge = document.getElementById("discharge").value;
+
+    if (!name || !age || !disease || !discharge) {
+        alert("All fields are required!");
+        return;
+    }
+
+    let patient = { name, age, disease, discharge };
+
+    if (editIndex >= 0) {
+        patients[editIndex] = patient;
+    } else {
+        patients.push(patient);
+    }
+
+    localStorage.setItem("patients", JSON.stringify(patients));
+    closeModal();
+    renderTable();
+}
+
+function deletePatient(index) {
+    if (confirm("Are you sure you want to delete this patient?")) {
+        patients.splice(index, 1);
+        localStorage.setItem("patients", JSON.stringify(patients));
+        renderTable();
+    }
+}
+
+function renderTable() {
+    let tbody = document.querySelector("#patientTable tbody");
+    tbody.innerHTML = "";
+    patients.forEach((p, i) => {
+        let row = `<tr>
+            <td>${p.name}</td>
+            <td>${p.age}</td>
+            <td>${p.disease}</td>
+            <td>${p.discharge}</td>
+            <td>
+                <button class="action-btn" onclick="openModal(${i})">Edit</button>
+                <button class="action-btn delete-btn" onclick="deletePatient(${i})">Delete</button>
+            </td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+}
+
+renderTable();
+</script>
+
+</body>
+</html>
